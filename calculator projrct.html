@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Casio Calculator</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{display:flex;justify-content:center;align-items:center;height:100vh;background:#999;font-family:sans-serif}
+    .calc{width:300px;background:#2e2e2e;padding:15px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,0.5)}
+    .brand{text-align:center;color:#fff;font-size:14px;margin-bottom:8px;letter-spacing:3px}
+    .display{background:#cde5c2;color:#000;font-size:28px;text-align:right;padding:12px;border-radius:6px;margin-bottom:12px;height:55px;overflow:hidden;border:2px inset #444}
+    .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    button{padding:16px;font-size:18px;border:none;border-radius:6px;cursor:pointer}
+    button:active{transform:translateY(2px)}
+    .num{background:#444;color:#fff}
+    .op{background:#ff9f0a;color:#000;font-weight:bold}
+    .eq{background:#0a84ff;color:#fff;grid-column:span 2}
+    .clr{background:#d32f2f;color:#fff}
+    .off{background:#555;color:#fff}
+    .on{background:#4caf50;color:#fff}
+  </style>
+</head>
+<body>
+  <div class="calc">
+    <div class="brand">CASIO</div>
+    <div id="disp" class="display">0</div>
+    <div class="keys">
+      <button class="on">ON</button>
+      <button class="off">OFF</button>
+      <button class="clr">C</button>
+      <button class="op">/</button>
+      <button class="num">7</button>
+      <button class="num">8</button>
+      <button class="num">9</button>
+      <button class="op">*</button>
+      <button class="num">4</button>
+      <button class="num">5</button>
+      <button class="num">6</button>
+      <button class="op">-</button>
+      <button class="num">1</button>
+      <button class="num">2</button>
+      <button class="num">3</button>
+      <button class="op">+</button>
+      <button class="num">0</button>
+      <button class="num">.</button>
+      <button class="eq">=</button>
+    </div>
+  </div>
+<script>
+  const disp=document.getElementById("disp")
+  const keys=document.querySelectorAll("button")
+  let cur=""
+  let off=false
+  keys.forEach(b=>{
+    b.onclick=()=>{
+      if(b.textContent==="OFF"){off=true;cur="";disp.textContent="OFF"}
+      else if(b.textContent==="ON"){off=false;cur="";disp.textContent="0"}
+      else if(off)return
+      else if(b.textContent==="C"){cur="";disp.textContent="0"}
+      else if(b.textContent==="="){try{cur=eval(cur).toString()}catch{cur="Error"}disp.textContent=cur}
+      else{cur+=b.textContent;disp.textContent=cur}
+    }
+  })
+</script>
+</body>
+</html>
